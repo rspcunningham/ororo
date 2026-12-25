@@ -1,7 +1,13 @@
-# Ororo for Apple TV
+# Ororo for Apple TV and Android TV
 
-A native tvOS client for [ororo.tv](https://ororo.tv), signed in with your own
-Ororo account.
+Watch [ororo.tv](https://ororo.tv) on your TV with your own Ororo account.
+
+| Platform | Project | Getting started |
+| --- | --- | --- |
+| Apple TV | [SwiftUI app](OroroTV/) and [OroroKit](Packages/OroroKit/) | [Build with Xcode](#apple-tv-build-and-run) |
+| Android TV and Google TV | [Kotlin and Jetpack Compose app](android/) | [Build, install and use the remote](android/README.md) |
+
+## Features
 
 - **Home** with Continue Watching, My List, new episodes, popular shows and
   genre rows
@@ -11,9 +17,22 @@ Ororo account.
   plays the next episode automatically
 - **My List** for saving shows and movies
 - **Dual subtitles**: pick a main subtitle language and a second one shown
-  above it, from Settings or the player's transport bar
+  above it, from Settings or during playback
 
-## Build and run
+## Android TV build and test
+
+Open [`android/`](android/) in Android Studio, or run the following from the
+repository root with JDK 17 and Android SDK Platform 36 installed.
+
+```sh
+cd android
+./gradlew testDebugUnitTest assembleDebug
+```
+
+See the [Android TV guide](android/README.md) for the SDK requirements,
+sideloading instructions and remote controls.
+
+## Apple TV build and run
 
 You need a Mac with Xcode 15 or later and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen), which generates the Xcode
@@ -36,6 +55,7 @@ Run `xcodegen generate` again after adding or removing files.
 
 ```
 project.yml            XcodeGen spec for the tvOS app
+android/               Android TV and Google TV app (Gradle)
 OroroTV/               The tvOS app (SwiftUI)
   App/                 Entry point, AppModel (session, catalog, library), Keychain
   Views/               Home, Search, Browse, My List, show/movie detail, Settings
@@ -49,7 +69,7 @@ Packages/OroroKit/     Platform-independent core, unit-tested
 docs/API.md            What the Ororo API looks like
 ```
 
-## How it works
+## How the Apple TV app works
 
 - **Catalog.** The API has no search or paging, so the app downloads the whole
   show and movie lists (about 12,000 titles) and keeps them in the Caches
@@ -74,7 +94,7 @@ docs/API.md            What the Ororo API looks like
 - Free accounts hit Ororo's daily limit (30 minutes); the app shows Ororo's
   message when that happens.
 
-## Tests
+## Apple TV core tests
 
 The core package builds and tests on macOS or Linux:
 

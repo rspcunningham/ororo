@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ororo</string>
+    <style name="Theme.Ororo" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#090E18</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorAccent">#74F5D5</item>
+    </style>
+</resources>
